@@ -34,7 +34,7 @@ document.querySelectorAll('.nav-cards-grid .nav-card').forEach(card => {
 
         if (targetElement) {
             // Ajuste para o navbar fixo (70px)
-            const offset = 110;
+            const offset = 70;
             const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
             const offsetPosition = elementPosition - offset;
 
@@ -45,47 +45,6 @@ document.querySelectorAll('.nav-cards-grid .nav-card').forEach(card => {
         }
     });
 });
-
-function rolarParaIntroducao() {
-    const destino = document.getElementById('introducao');
-    const inicio = window.scrollY;
-
-    const navbar = document.querySelector('.navbar');
-    const alturaNavbar = navbar ? navbar.offsetHeight : 0;
-
-    const fim = destino.getBoundingClientRect().top
-        + window.scrollY
-        - alturaNavbar
-        - 20;
-
-    const distancia = fim - inicio;
-    const duracao = 1;
-    let tempoInicial = null;
-
-    function animar(tempoAtual) {
-        if (!tempoInicial) tempoInicial = tempoAtual;
-
-        const progresso = Math.min(
-            (tempoAtual - tempoInicial) / duracao,
-            1
-        );
-
-        const suavizacao = progresso < 0.5
-            ? 4 * progresso * progresso * progresso
-            : 1 - Math.pow(-2 * progresso + 2, 3) / 2;
-
-        window.scrollTo(
-            0,
-            inicio + distancia * suavizacao
-        );
-
-        if (progresso < 1) {
-            requestAnimationFrame(animar);
-        }
-    }
-
-    requestAnimationFrame(animar);
-}
 
 // Adiciona o script para o botão "Voltar ao Topo" (Back to Top)
 // Nota: O script original do index.html já tem um botão de scroll-to-top,
