@@ -27,13 +27,17 @@
 
 html {
     scroll-behavior: smooth;
+    background: var(--background-gradient);
+    min-height: 100%;
 }
 
 body {
     font-family: var(--font-family);
     color: var(--background-white);
-    background: var(--background-gradient);
     line-height: 1.6;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--background-gradient);
 }
 
 .navbar {
@@ -659,5 +663,50 @@ header-visual {
     .nav-link {
         width: 100%;
         text-align: center;
+    }
+}
+
+/* Navbar mobile */
+@media (max-width: 460px) {
+    .navbar {
+        padding: 0.75rem;
+    }
+
+    .navbar-container {
+        padding: 0.65rem 1.2rem;
+        gap: 0.5rem;
+        border-radius: 50px;
+    }
+
+    .logo-text {
+        font-size: 0.8rem;
+    }
+
+    .navbar-menu {
+        gap: 0.4rem;
+    }
+}
+
+/* Conclusão mobile */
+@media (max-width: 460px) {
+    .conclusion-box {
+        padding: 1.5rem 1.1rem;
+        margin-top: 5rem;
+        margin-bottom: 2rem;
+        border-radius: 20px;
+    }
+
+    .conclusion-box p {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+}
+
+/* Footer mobile */
+@media (max-width: 460px) {
+    .footer {
+        padding: 1.5rem 1rem;
+        font-size: 0.75rem;
+        overflow-wrap: anywhere;
     }
 }
