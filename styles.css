@@ -567,12 +567,74 @@ body {
         0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
-/* Responsivo */
+/* =====================================================
+   RESPONSIVO - GuIA
+   ===================================================== */
+
+
+/* =====================================================
+   1. MONITORES E TELAS GRANDES
+   ===================================================== */
+
+@media screen and (min-width: 769px) {
+
+    .content-header {
+        width: 100%;
+        max-width: 1600px;
+
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        margin: 0 auto;
+
+        padding:
+            clamp(7rem, 12vh, 10rem)
+            clamp(2rem, 6vw, 7rem)
+            clamp(3rem, 6vh, 5rem);
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    .header-text {
+        flex: 0 1 500px;
+        width: 100%;
+        max-width: 500px;
+        min-width: 0;
+    }
+
+    .header-visual,
+    .img-header {
+        flex: 1 1 0;
+        min-width: 0;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .header-image {
+        width: 100%;
+        max-width: 700px;
+        height: auto;
+        object-fit: contain;
+    }
+}
+
+
+/* =====================================================
+   2. TABLETS
+   ===================================================== */
 
 @media (max-width: 768px) {
+
     .content-header {
         flex-direction: column;
-        text-align: center
+        text-align: center;
     }
 
     .header-text {
@@ -613,8 +675,15 @@ body {
     }
 }
 
-/* Cabeçalho mobile - GuIA */
+
+/* =====================================================
+   3. CELULARES - CABEÇALHO E NAVBAR INICIAL
+   ===================================================== */
+
 @media (max-width: 460px) {
+
+    /* Cabeçalho mobile */
+
     .content-header {
         padding: 6rem 1.25rem 4rem;
         flex-direction: column;
@@ -637,7 +706,6 @@ body {
         text-align: center;
         font-size: 3rem;
         margin-bottom: -1rem;
-        
     }
 
     .content-header p {
@@ -679,9 +747,10 @@ body {
         width: 100%;
         max-width: 320px;
     }
-}
 
-@media (max-width: 460px) {
+
+    /* Navbar - configuração inicial */
+
     .navbar {
         padding: 1rem;
     }
@@ -707,7 +776,13 @@ body {
     }
 }
 
+
+/* =====================================================
+   4. CELULARES MUITO PEQUENOS
+   ===================================================== */
+
 @media (max-width: 326px) {
+
     .navbar {
         padding: 0.5rem;
     }
@@ -736,15 +811,22 @@ body {
     }
 }
 
-/* Ajuste dos textos nos celulares */
+
+/* =====================================================
+   5. CELULARES - TEXTOS, NAVBAR FINAL, CONCLUSÃO E FOOTER
+   ===================================================== */
+
 @media (max-width: 460px) {
+
+    /* Textos dos cards */
+
     .tool-card-content p {
         text-align: left;
     }
-}
 
-/* Ajuste da navbar para celulares */
-@media (max-width: 460px) {
+
+    /* Navbar - ajuste final */
+
     .navbar {
         padding: 0.75rem 1rem;
     }
@@ -779,68 +861,114 @@ body {
         white-space: nowrap;
         width: auto;
     }
+
+
+    /* Conclusão */
+
+    .conclusion-box {
+        padding: 1.5rem 1.1rem;
+        margin-top: 5rem;
+        margin-bottom: 2rem;
+        border-radius: 20px;
+    }
+
+    .conclusion-box p {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+
+    /* Footer */
+
+    .footer {
+        padding: 1.5rem 1rem;
+        font-size: 0.75rem;
+        overflow-wrap: anywhere;
+    }
 }
 
-/* Celular deitado - GuIA */
+
+/* =====================================================
+   6. CELULAR DEITADO - GuIA
+   ===================================================== */
+
 @media screen and (max-width: 900px) and (orientation: landscape) {
 
     .content-header {
         flex-direction: row;
         align-items: center;
-        justify-content: center;
+        justify-content: space-between;
 
-        padding: 5rem 1.5rem 2rem;
-        gap: 1rem;
-
+        width: 100%;
         min-height: 100vh;
+        min-height: 100dvh;
+
+        padding: 4.5rem 4vw 2rem;
+        gap: 3vw;
+        box-sizing: border-box;
     }
 
     .header-text {
         display: flex;
         flex-direction: column;
-        flex: 1;
+
+        flex: 1 1 50%;
+        width: 50%;
         max-width: 50%;
         min-width: 0;
     }
 
     .content-header h1 {
         order: 1;
-        font-size: 1.4rem;
+        font-size: clamp(1.5rem, 4vw, 2.2rem);
         text-align: left;
-        margin-bottom: -0.3rem;
+        margin-bottom: 0;
     }
 
     .content-header h2 {
         order: 2;
-        font-size: 2rem;
+        font-size: clamp(2rem, 5vw, 3rem);
         text-align: left;
-        margin-bottom: 1rem;
+        margin-bottom: 0.8rem;
     }
 
     .content-header p {
         order: 3;
-        font-size: 0.85rem;
-        text-align: left;
+
         width: 100%;
-        margin-bottom: 1rem;
+        max-width: 100%;
+
+        font-size: clamp(0.95rem, 2vw, 1.2rem);
+        line-height: 1.6;
+        text-align: left;
+
+        margin-bottom: 1.2rem;
     }
 
     .botao-comecar {
         order: 4;
+
         width: 100%;
-        max-width: 280px;
+        max-width: 320px;
+
+        display: flex;
+        justify-content: flex-start;
+
         margin-top: 0;
     }
 
     .botao-comecar button {
         width: 100%;
-        padding: 0.7rem;
-        font-size: 1rem;
+        max-width: 320px;
+
+        padding: 0.9rem 1.2rem;
+        font-size: 1.05rem;
     }
 
     .img-header {
         order: 5;
-        flex: 1;
+
+        flex: 1 1 50%;
         width: 50%;
         max-width: 50%;
         min-width: 0;
@@ -853,37 +981,21 @@ body {
     .header-image {
         width: 100%;
         max-width: 100%;
+
         height: auto;
+        max-height: calc(100dvh - 7rem);
+
         object-fit: contain;
     }
 }
 
 
-/* Conclusão mobile */
-@media (max-width: 460px) {
-    .conclusion-box {
-        padding: 1.5rem 1.1rem;
-        margin-top: 5rem;
-        margin-bottom: 2rem;
-        border-radius: 20px;
-    }
-
-    .conclusion-box p {
-        font-size: 1rem;
-        line-height: 1.7;
-    }
-}
-
-/* Footer mobile */
-@media (max-width: 460px) {
-    .footer {
-        padding: 1.5rem 1rem;
-        font-size: 0.75rem;
-        overflow-wrap: anywhere;
-    }
-}
+/* =====================================================
+   7. AJUSTE PARA NAVEGADORES APPLE
+   ===================================================== */
 
 @supports (-webkit-touch-callout: none) {
+
     html {
         background-color: #464BA1;
     }
