@@ -116,14 +116,16 @@ body {
 .content-header {
     background: transparent;
     color: var(--text-light);
-    padding: 6rem;
-    align-items: center;
-    height: auto;
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 7rem 2.5rem 3rem;
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
-    width: 100%;
-    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(2rem, 4vw, 4rem);
+    height: auto;
 }
 
 .header-text {
@@ -131,7 +133,7 @@ body {
     max-width: 500px;
 }
 
-header-visual {
+.header-visual {
     flex: 1;
     display: flex;
     justify-content: center;
@@ -734,6 +736,13 @@ header-visual {
     }
 }
 
+/* Ajuste dos textos nos celulares */
+@media (max-width: 460px) {
+    .tool-card-content p {
+        text-align: left;
+    }
+}
+
 /* Ajuste da navbar para celulares */
 @media (max-width: 460px) {
     .navbar {
@@ -769,6 +778,83 @@ header-visual {
         padding: 0.35rem 0.5rem;
         white-space: nowrap;
         width: auto;
+    }
+}
+
+/* Celular deitado - GuIA */
+@media screen and (max-width: 900px) and (orientation: landscape) {
+
+    .content-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        padding: 5rem 1.5rem 2rem;
+        gap: 1rem;
+
+        min-height: 100vh;
+    }
+
+    .header-text {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        max-width: 50%;
+        min-width: 0;
+    }
+
+    .content-header h1 {
+        order: 1;
+        font-size: 1.4rem;
+        text-align: left;
+        margin-bottom: -0.3rem;
+    }
+
+    .content-header h2 {
+        order: 2;
+        font-size: 2rem;
+        text-align: left;
+        margin-bottom: 1rem;
+    }
+
+    .content-header p {
+        order: 3;
+        font-size: 0.85rem;
+        text-align: left;
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    .botao-comecar {
+        order: 4;
+        width: 100%;
+        max-width: 280px;
+        margin-top: 0;
+    }
+
+    .botao-comecar button {
+        width: 100%;
+        padding: 0.7rem;
+        font-size: 1rem;
+    }
+
+    .img-header {
+        order: 5;
+        flex: 1;
+        width: 50%;
+        max-width: 50%;
+        min-width: 0;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .header-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
     }
 }
 
