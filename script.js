@@ -18,6 +18,81 @@ function toggleAccordion(header) {
     icon.style.transform = header.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
 }
 
+/* ================================
+   BARRA LATERAL - CATEGORIA ATIVA
+================================ */
+
+const categoryLinks = document.querySelectorAll(".category-rail-link");
+
+const categorySections = document.querySelectorAll(
+    ".content-body section[id]"
+);
+
+function atualizarCategoriaAtiva() {
+    let secaoAtual = "";
+
+    categorySections.forEach((section) => {
+        const sectionTop = section.offsetTop - 200;
+
+        if (window.scrollY >= sectionTop) {
+            secaoAtual = section.id;
+        }
+    });
+
+    categoryLinks.forEach((link) => {
+        link.classList.remove("active");
+
+        if (link.dataset.section === secaoAtual) {
+            link.classList.add("active");
+        }
+    });
+
+    const chatsSection = document.querySelector("#chats");
+
+    if (chatsSection) {
+        const chatsPosition = chatsSection.offsetTop - 200;
+
+        if (window.scrollY >= chatsPosition) {
+            document.querySelector(".category-rail").classList.add("visible");
+        } else {
+            document.querySelector(".category-rail").classList.remove("visible");
+        }
+    }
+}
+
+window.addEventListener("scroll", atualizarCategoriaAtiva);
+
+categoryLinks.forEach((link) => {
+    link.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        const targetId = this.getAttribute("href");
+        const targetSection = document.querySelector(targetId);
+
+        if (targetSection) {
+            const offset = 120;
+
+            const elementPosition =
+                targetSection.getBoundingClientRect().top + window.scrollY;
+
+            const offsetPosition = elementPosition - offset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+            });
+        }
+
+        categoryLinks.forEach((item) => {
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
+    });
+});
+
+atualizarCategoriaAtiva();
+
 // Anexa event listeners para todos os cabeçalhos de acordeão
 document.querySelectorAll('.tool-card-header').forEach(header => {
     header.addEventListener('click', function () {
